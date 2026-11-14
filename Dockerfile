@@ -213,6 +213,8 @@ COPY --from=build /app/backend .
 
 RUN python -m compileall -q -x site-packages /usr/local/lib/python3.* open_webui
 
+RUN apt-get update && apt-get install -y --no-install-recommends pandoc libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf-2.0-0 libcairo2 && rm -rf /var/lib/apt/lists/* && pip install --no-cache-dir fpdf2 python-docx weasyprint markdown
+
 EXPOSE 8080
 
 HEALTHCHECK CMD curl --silent --fail http://localhost:${PORT:-8080}/health | jq -ne 'input.status == true' || exit 1
