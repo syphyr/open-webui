@@ -228,6 +228,9 @@ async def set_automatic1111_model(connection: dict, model: str) -> None:
         headers=headers,
         ssl=AIOHTTP_CLIENT_SESSION_SSL,
     ) as r:
+        if r.status == 404:
+            log.debug('AUTOMATIC1111 backend does not support /sdapi/v1/options; skipping model switch')
+            return
         r.raise_for_status()
         options = await r.json()
 
